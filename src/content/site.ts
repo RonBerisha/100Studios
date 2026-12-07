@@ -22,8 +22,8 @@ export const site = {
   },
 
   socials: {
-    // Handle taken from the 100studios brand material ("DM @100studios").
-    instagram: env(process.env.NEXT_PUBLIC_INSTAGRAM_URL) ?? "https://www.instagram.com/100studios",
+    // Agency Instagram account: @100studios_
+    instagram: env(process.env.NEXT_PUBLIC_INSTAGRAM_URL) ?? "https://www.instagram.com/100studios_/",
     github: env(process.env.NEXT_PUBLIC_GITHUB_URL) ?? "https://github.com/RonBerisha",
     linkedin: env(process.env.NEXT_PUBLIC_LINKEDIN_URL) ?? "https://www.linkedin.com/in/ron-berisha-297ba0340/",
   },
