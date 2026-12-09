@@ -152,7 +152,7 @@ async function ProjectContent({ params }: Pick<PageProps<"/projects/[slug]">, "p
 
       {project.gallery && project.gallery.length > 0 ? (
         <section aria-label="Inside the site" className="pb-20 md:pb-28">
-          <div className="shell grid gap-6 md:grid-cols-2">
+          <div className="shell grid grid-cols-1 gap-6 md:grid-cols-2">
             {project.gallery.map((shot, i) => (
               <Reveal key={shot.src} delay={i * 0.12}>
                 <figure>
@@ -175,7 +175,7 @@ async function ProjectContent({ params }: Pick<PageProps<"/projects/[slug]">, "p
       ) : (
         !project.cover && (
         <section aria-label="Interface details" className="pb-20 md:pb-28">
-          <div className="shell grid gap-6 md:grid-cols-2">
+          <div className="shell grid grid-cols-1 gap-6 md:grid-cols-2">
             <Reveal>
               <ProjectPreview project={project} chrome={false} zoom={{ scale: 1.9, origin: "0% 0%" }} />
               <p className="mt-4 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-paper/55">Detail — navigation &amp; hierarchy</p>

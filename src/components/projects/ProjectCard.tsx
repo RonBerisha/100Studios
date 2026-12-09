@@ -7,7 +7,7 @@ import { statusLabel, type Project } from "@/content/projects";
 export function ProjectCard({ project, priority = false }: { project: Project; priority?: boolean }) {
   return (
     <article className="group flex h-full flex-col" aria-labelledby={`card-${project.slug}`}>
-      <Link href={`/projects/${project.slug}`} tabIndex={-1} aria-hidden className="block overflow-hidden rounded-[0.9rem]">
+      <Link href={`/projects/${project.slug}`} tabIndex={-1} aria-hidden className="block isolate overflow-hidden rounded-[0.9rem]">
         <div className="transition-transform duration-[1200ms] ease-out-expo group-hover:scale-[1.025]">
           <ProjectPreview project={project} priority={priority} />
         </div>

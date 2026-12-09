@@ -1,28 +1,52 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/motion/Reveal";
 import { ArrowLink, ButtonLink } from "@/components/ui/Button";
 import { ProjectPreview } from "@/components/visuals/ProjectPreview";
 import { statusLabel, type Project } from "@/content/projects";
 import { cn } from "@/lib/cn";
 
-/** Large, alternating project showcase row with scroll parallax. */
+/** Desktop with a mouse: the only place the scroll parallax runs. */
+const PARALLAX_QUERY = "(min-width: 1024px) and (hover: hover) and (pointer: fine)";
+
+function useParallaxEnabled() {
+  const reduce = useReducedMotion();
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia(PARALLAX_QUERY);
+    const update = () => setWide(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return wide && !reduce;
+}
+
+/**
+ * Large, alternating project showcase row. On desktop the preview drifts with
+ * a subtle 2D scroll parallax. Phones and tablets get a static preview: no
+ * scroll-linked or 3D transforms, which iOS Safari can paint as an empty box.
+ */
 export function ProjectFeature({ project, index, total }: { project: Project; index: number; total: number }) {
   const ref = useRef<HTMLElement>(null);
+  const parallax = useParallaxEnabled();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["6%", "-6%"]);
-  const rotate = useTransform(scrollYProgress, [0, 0.5, 1], [2, 0, -1]);
   const flip = index % 2 === 1;
 
   return (
-    <article ref={ref} className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16" aria-labelledby={`feature-${project.slug}`}>
-      <div className={cn("lg:col-span-7", flip && "lg:order-2")}>
+    <article
+      ref={ref}
+      className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16"
+      aria-labelledby={`feature-${project.slug}`}
+    >
+      <div className={cn("min-w-0 lg:col-span-7", flip && "lg:order-2")}>
         <Link
           href={`/projects/${project.slug}`}
-          className="group relative block"
+          className="group relative isolate block"
           aria-label={`View ${project.title} case study`}
           tabIndex={-1}
         >
@@ -30,7 +54,7 @@ export function ProjectFeature({ project, index, total }: { project: Project; in
             aria-hidden
             className="absolute -inset-6 -z-10 rounded-[2rem] bg-[radial-gradient(60%_60%_at_50%_50%,rgba(255,255,255,0.08),transparent_70%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100"
           />
-          <motion.div style={{ y, rotateX: rotate }} className="[perspective:1400px]">
+          <motion.div style={parallax ? { y } : undefined}>
             <div className="transition-transform duration-[1200ms] ease-out-expo group-hover:scale-[1.02]">
               <ProjectPreview project={project} />
             </div>
@@ -38,7 +62,7 @@ export function ProjectFeature({ project, index, total }: { project: Project; in
         </Link>
       </div>
 
-      <div className={cn("lg:col-span-5", flip && "lg:order-1")}>
+      <div className={cn("min-w-0 lg:col-span-5", flip && "lg:order-1")}>
         <Reveal>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span className="eyebrow text-paper/80">

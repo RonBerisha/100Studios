@@ -51,7 +51,7 @@ export function ProjectGrid({ projects, cards }: { projects: Project[]; cards: R
         </p>
       </div>
 
-      <motion.ul layout className="mt-14 grid gap-x-10 gap-y-20 md:mt-20 md:grid-cols-2 md:gap-y-28">
+      <motion.ul layout className="mt-14 grid grid-cols-1 gap-x-10 gap-y-20 md:mt-20 md:grid-cols-2 md:gap-y-28">
         <AnimatePresence mode="popLayout" initial={false}>
           {visible.map((p) => (
             <motion.li

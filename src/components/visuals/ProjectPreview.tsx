@@ -30,7 +30,7 @@ export function ProjectPreview({
   return (
     <div
       className={cn(
-        "@container relative overflow-hidden rounded-[0.9cqw] border border-white/12 bg-graphite",
+        "@container relative isolate w-full overflow-hidden rounded-[0.9cqw] border border-white/12 bg-graphite",
         className,
       )}
       role="img"
