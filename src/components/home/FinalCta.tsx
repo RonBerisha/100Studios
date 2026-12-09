@@ -30,7 +30,7 @@ export function FinalCta({
         <SplitHeading id="cta-title" className="display-xl max-w-[14ch]" lines={title} accentWords={accent} />
         <Reveal delay={0.25} className="mt-10 flex flex-col gap-10 md:mt-14 md:flex-row md:items-center md:justify-between">
           <p className="lede max-w-md">{text}</p>
-          <ButtonLink href="/contact" size="lg">
+          <ButtonLink href="/start-project" size="lg">
             {button}
           </ButtonLink>
         </Reveal>

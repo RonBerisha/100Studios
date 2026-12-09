@@ -116,7 +116,7 @@ export function Header() {
 
             <div className="flex items-center gap-3">
               <div className="hidden sm:block">
-                <ButtonLink href="/contact" size="md">
+                <ButtonLink href="/start-project" size="md">
                   Start a Project
                 </ButtonLink>
               </div>
@@ -201,7 +201,7 @@ export function Header() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, ease: EASE, delay: 0.5 }}
               >
-                <ButtonLink href="/contact" size="lg" magnetic={false}>
+                <ButtonLink href="/start-project" size="lg" magnetic={false}>
                   Start a Project
                 </ButtonLink>
               </motion.div>

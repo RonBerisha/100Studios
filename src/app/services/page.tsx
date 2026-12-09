@@ -63,7 +63,7 @@ export default function ServicesPage() {
                     </h2>
                     <p className="mt-5 max-w-sm text-lg leading-relaxed text-paper/60">{service.summary}</p>
                     <div className="mt-9">
-                      <ButtonLink href={`/contact?type=${encodeURIComponent(service.projectType)}`}>{service.cta}</ButtonLink>
+                      <ButtonLink href={`/start-project?type=${encodeURIComponent(service.projectType)}`}>{service.cta}</ButtonLink>
                     </div>
                   </Reveal>
                 </div>

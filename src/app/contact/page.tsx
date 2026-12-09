@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Reveal } from "@/components/motion/Reveal";
@@ -50,6 +51,20 @@ export default function ContactPage() {
 
         <div className="mt-20 grid gap-16 lg:mt-28 lg:grid-cols-12 lg:gap-10">
           <Reveal delay={0.1} className="lg:col-span-7">
+            <Link
+              href="/start-project"
+              className="group mb-12 flex items-center justify-between gap-6 border border-line-strong p-5 transition-colors duration-300 hover:border-paper/60 md:p-6"
+            >
+              <span>
+                <span className="block font-medium text-paper">Ready to build something?</span>
+                <span className="mt-1 block text-sm leading-relaxed text-paper/60">
+                  Send a project brief with your goals, budget and timeline, and we&apos;ll come back with next steps.
+                </span>
+              </span>
+              <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line-strong transition-colors duration-300 group-hover:border-paper group-hover:bg-paper group-hover:text-ink">
+                <ArrowUpRight aria-hidden strokeWidth={1.5} className="size-5" />
+              </span>
+            </Link>
             <ContactForm configured={configured} fallbackEmail={email} />
           </Reveal>
 

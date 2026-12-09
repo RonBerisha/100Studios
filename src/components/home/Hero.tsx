@@ -68,7 +68,7 @@ export function Hero() {
         </Rise>
 
         <Rise delay={0.9} className="mt-10 flex flex-wrap items-center gap-3 md:mt-12 md:gap-4">
-          <ButtonLink href="/contact" size="lg">
+          <ButtonLink href="/start-project" size="lg">
             Start a Project
           </ButtonLink>
           <ButtonLink href="/projects" size="lg" variant="ghost">
