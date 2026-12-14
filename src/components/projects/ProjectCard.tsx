@@ -19,7 +19,7 @@ export function ProjectCard({ project, priority = false }: { project: Project; p
           <span className="size-1 rounded-full bg-paper/30" aria-hidden />
           <span className="eyebrow">{project.year}</span>
           <span className="ml-auto inline-flex items-center gap-2 rounded-full border border-line-strong px-2.5 py-0.5 text-[0.7rem] text-paper/55">
-            <span className="size-1.5 rounded-full border border-paper/60" aria-hidden />
+            <span className="size-1.5 rounded-full bg-lime" aria-hidden />
             {statusLabel[project.status]}
           </span>
         </div>

@@ -74,7 +74,7 @@ export function Footer() {
             <li>
               <Link href="/contact" className="inline-flex items-center gap-3 text-paper/70 transition-colors hover:text-paper">
                 <span aria-hidden className="grid size-[1.1rem] place-items-center">
-                  <span className="size-1.5 rounded-full bg-paper/70" />
+                  <span className="size-1.5 rounded-full bg-lime" />
                 </span>
                 Project enquiry
               </Link>

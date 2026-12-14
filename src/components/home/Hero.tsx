@@ -43,7 +43,7 @@ export function Hero() {
         className="shell relative flex flex-1 flex-col justify-center pb-14 pt-[calc(var(--header-h)+4rem)] md:pb-20"
       >
         <Rise delay={0.2} y={10} className="mb-8 flex items-center gap-4 md:mb-10">
-          <span className="h-px w-10 bg-paper/40" />
+          <span className="h-px w-10 bg-lime" />
           <p className="eyebrow text-paper/70">
             Digital agency<span className="hidden sm:inline"> · Web design &amp; development</span>
           </p>
@@ -84,7 +84,7 @@ export function Hero() {
         <div className="flex items-end justify-between gap-6 border-t border-line pt-6">
           <div className="flex items-center gap-4">
             <span className="relative block h-10 w-px overflow-hidden bg-paper/15" aria-hidden>
-              <span className="animate-scroll-line absolute inset-x-0 top-0 h-1/2 bg-paper" />
+              <span className="animate-scroll-line absolute inset-x-0 top-0 h-1/2 bg-lime" />
             </span>
             <span className="eyebrow">Scroll</span>
           </div>

@@ -66,7 +66,7 @@ export function Header() {
     <>
       <a
         href="#main"
-        className="fixed left-4 top-3 z-[100] -translate-y-24 rounded-full bg-paper px-4 py-2 text-sm font-medium text-ink transition-transform focus:translate-y-0"
+        className="fixed left-4 top-3 z-[100] -translate-y-24 rounded-full bg-lime px-4 py-2 text-sm font-medium text-ink transition-transform focus:translate-y-0"
       >
         Skip to content
       </a>

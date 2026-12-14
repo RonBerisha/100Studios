@@ -38,7 +38,7 @@ export function ProjectGrid({ projects, cards }: { projects: Project[]; cards: R
                 )}
               >
                 {active && (
-                  <motion.span layoutId="filter-pill" className="absolute inset-0 -z-0 rounded-full bg-paper" transition={{ duration: 0.5, ease: EASE }} />
+                  <motion.span layoutId="filter-pill" className="absolute inset-0 -z-0 rounded-full bg-lime" transition={{ duration: 0.5, ease: EASE }} />
                 )}
                 <span className="relative">{f}</span>
                 <span className={cn("relative font-mono text-[0.68rem]", active ? "text-ink/60" : "text-paper/55")}>{count(f)}</span>

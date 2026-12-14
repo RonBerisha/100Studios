@@ -96,7 +96,7 @@ export function ProjectFeature({ project, index, total }: { project: Project; in
               </ArrowLink>
             )}
             <span className="inline-flex items-center gap-2 text-xs text-paper/45">
-              <span className="size-1.5 rounded-full border border-paper/50" aria-hidden />
+              <span className="size-1.5 rounded-full bg-lime" aria-hidden />
               {statusLabel[project.status]}
             </span>
           </div>

@@ -114,7 +114,7 @@ export function ContactForm({ configured, fallbackEmail }: { configured: boolean
         transition={{ duration: 0.9, ease: EASE }}
         className="flex min-h-[32rem] flex-col justify-center border border-line p-8 outline-none md:p-14"
       >
-        <span className="grid size-16 place-items-center rounded-full bg-paper text-ink">
+        <span className="grid size-16 place-items-center rounded-full bg-lime text-ink">
           <Check aria-hidden strokeWidth={2} className="size-7" />
         </span>
         <h2 className="display-md mt-10">Message sent.</h2>
@@ -271,7 +271,7 @@ export function ContactForm({ configured, fallbackEmail }: { configured: boolean
                   onClick={() => set("budget", on ? "" : b)}
                   className={cn(
                     "h-10 rounded-full border px-4 text-sm transition-colors duration-300",
-                    on ? "border-paper bg-paper text-ink" : "border-line-strong text-paper/65 hover:border-paper/50 hover:text-paper",
+                    on ? "border-lime bg-lime text-ink" : "border-line-strong text-paper/65 hover:border-paper/50 hover:text-paper",
                   )}
                 >
                   {b}

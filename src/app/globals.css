@@ -2,7 +2,10 @@
 
 /* ─────────────────────────────────────────────────────────────
    100studios — design tokens
-   Monochrome only: black, white, chrome/silver and two greys.
+   Monochrome (black, white, chrome/silver, two greys) plus ONE accent:
+   lime. Lime is for actions and highlights only: primary buttons,
+   selected states, progress, focus and small markers. Never body text,
+   never large backgrounds. Text on lime is always ink (black).
    ───────────────────────────────────────────────────────────── */
 @theme {
   --color-ink: #000000;
@@ -12,6 +15,8 @@
   --color-steel: #888888;
   --color-silver: #c9ccd1;
   --color-mist: #e6e7ea;
+  --color-lime: #c4ff36;
+  --color-lime-hover: #d6ff70;
   --color-line: rgb(255 255 255 / 0.09);
   --color-line-strong: rgb(255 255 255 / 0.18);
 
@@ -58,12 +63,12 @@
   }
 
   ::selection {
-    background: var(--color-paper);
+    background: var(--color-lime);
     color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 1.5px solid var(--color-paper);
+    outline: 1.5px solid var(--color-lime);
     outline-offset: 3px;
     border-radius: 2px;
   }

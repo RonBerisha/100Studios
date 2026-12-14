@@ -93,7 +93,7 @@ export default function ServicesPage() {
                   <RevealGroup className="grid gap-8 sm:grid-cols-3 sm:gap-6">
                     {service.benefits.map((b, i) => (
                       <RevealItem key={b.title} className="relative border-t border-line-strong pt-5">
-                        <span className="absolute -top-px left-0 h-px w-8 bg-paper" aria-hidden />
+                        <span className="absolute -top-px left-0 h-px w-8 bg-lime" aria-hidden />
                         <p className="font-mono text-xs text-paper/55">0{i + 1}</p>
                         <p className="mt-3 text-lg font-semibold tracking-[-0.02em]">{b.title}</p>
                         <p className="mt-2 text-sm leading-relaxed text-paper/55">{b.text}</p>

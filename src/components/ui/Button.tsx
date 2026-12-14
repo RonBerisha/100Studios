@@ -13,7 +13,7 @@ const base =
   "group/btn relative inline-flex items-center justify-center gap-3 rounded-full font-medium tracking-[-0.01em] transition-[background-color,color,border-color] duration-500 ease-out-expo whitespace-nowrap isolate overflow-hidden";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-paper text-ink hover:bg-mist",
+  primary: "bg-lime text-ink hover:bg-lime-hover",
   ghost: "border border-line-strong text-paper hover:border-paper/60 bg-black/40 backdrop-blur-md",
 };
 
@@ -165,7 +165,7 @@ export function ArrowLink({
       <ArrowUpRight
         aria-hidden
         strokeWidth={1.75}
-        className="size-4 transition-transform duration-500 ease-out-expo group-hover/al:translate-x-0.5 group-hover/al:-translate-y-0.5"
+        className="size-4 transition-[transform,color] duration-500 ease-out-expo group-hover/al:translate-x-0.5 group-hover/al:-translate-y-0.5 group-hover/al:text-lime"
       />
     </>
   );

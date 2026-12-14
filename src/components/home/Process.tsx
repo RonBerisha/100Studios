@@ -53,7 +53,7 @@ export function Process() {
                     aria-hidden
                     className={cn(
                       "absolute left-0 top-0 grid size-[1.375rem] place-items-center rounded-full border transition-[border-color,background-color] duration-700 lg:top-0",
-                      on ? "border-paper bg-paper" : "border-line-strong bg-ink",
+                      on ? "border-lime bg-lime" : "border-line-strong bg-ink",
                     )}
                   >
                     <span className={cn("size-1.5 rounded-full transition-colors duration-700", on ? "bg-ink" : "bg-paper/30")} />
@@ -76,7 +76,7 @@ export function Process() {
                   <ul className="mt-6 space-y-2 border-t border-line pt-5">
                     {step.detail.map((d) => (
                       <li key={d} className="flex items-center gap-3 text-sm text-paper/50">
-                        <span aria-hidden className={cn("h-px w-3 transition-colors duration-700", on ? "bg-paper" : "bg-paper/30")} />
+                        <span aria-hidden className={cn("h-px w-3 transition-colors duration-700", on ? "bg-lime" : "bg-paper/30")} />
                         {d}
                       </li>
                     ))}

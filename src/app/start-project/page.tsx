@@ -32,7 +32,7 @@ export default function StartProjectPage() {
       <ChromeArcs className="absolute right-0 top-0 -z-10 h-[46rem] w-full opacity-40 [mask-image:linear-gradient(180deg,black,transparent)]" />
       <div className="shell pb-24 pt-[calc(var(--header-h)+5rem)] md:pb-36 md:pt-[calc(var(--header-h)+8rem)]">
         <Rise delay={0.05} y={10} className="mb-8 flex items-center gap-3 md:mb-10">
-          <span className="h-px w-10 bg-paper/40" aria-hidden />
+          <span className="h-px w-10 bg-lime" aria-hidden />
           <span className="eyebrow text-paper/70">Start a project</span>
         </Rise>
         <SplitHeading

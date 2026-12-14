@@ -163,7 +163,7 @@ export function ProjectBriefForm({ configured, fallbackEmail }: { configured: bo
         transition={{ duration: 0.9, ease: EASE }}
         className="flex min-h-[30rem] flex-col justify-center border border-line p-8 outline-none md:p-14"
       >
-        <span className="grid size-16 place-items-center rounded-full bg-paper text-ink">
+        <span className="grid size-16 place-items-center rounded-full bg-lime text-ink">
           <Check aria-hidden strokeWidth={2} className="size-7" />
         </span>
         <h2 className="display-md mt-10">Brief received.</h2>
@@ -185,7 +185,7 @@ export function ProjectBriefForm({ configured, fallbackEmail }: { configured: bo
       <ol className="grid grid-cols-4 gap-2" aria-label="Brief progress">
         {BRIEF_STEPS.map((s, i) => (
           <li key={s.id} aria-current={i === step ? "step" : undefined}>
-            <span className={cn("block h-0.5 transition-colors duration-500", i <= step ? "bg-paper" : "bg-paper/15")} />
+            <span className={cn("block h-0.5 transition-colors duration-500", i <= step ? "bg-lime" : "bg-paper/15")} />
             <span className={cn("mt-3 block font-mono text-[0.68rem] uppercase tracking-[0.16em]", i === step ? "text-paper" : "text-paper/45")}>
               <span className="sm:hidden">0{i + 1}</span>
               <span className="hidden sm:inline">
@@ -478,7 +478,7 @@ function Pill({ on, children, ...rest }: { on: boolean; children: ReactNode } & 
       type="button"
       className={cn(
         "min-h-11 rounded-full border px-4 py-2 text-left text-sm transition-colors duration-300",
-        on ? "border-paper bg-paper text-ink" : "border-line-strong text-paper/70 hover:border-paper/50 hover:text-paper",
+        on ? "border-lime bg-lime text-ink" : "border-line-strong text-paper/70 hover:border-paper/50 hover:text-paper",
       )}
       {...rest}
     >

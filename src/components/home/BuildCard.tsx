@@ -94,8 +94,8 @@ export function BuildCard() {
           <span className="text-white/55">Stage</span>
           <span className="flex items-center gap-2 text-white/80">
             <span className="relative flex size-1.5">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-white/60" />
-              <span className="relative inline-flex size-1.5 rounded-full bg-white" />
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-lime/60" />
+              <span className="relative inline-flex size-1.5 rounded-full bg-lime" />
             </span>
             {String(stage + 1).padStart(2, "0")} — {stages[stage]}
           </span>

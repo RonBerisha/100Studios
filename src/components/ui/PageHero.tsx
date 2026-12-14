@@ -25,7 +25,7 @@ export function PageHero({
       <div aria-hidden className="bg-grid absolute inset-0 -z-10 opacity-50 [mask-image:radial-gradient(ellipse_60%_70%_at_20%_40%,black,transparent)]" />
       <div className="shell pb-16 pt-[calc(var(--header-h)+5rem)] md:pb-24 md:pt-[calc(var(--header-h)+8rem)]">
         <Rise delay={0.05} y={10} className="mb-8 flex items-center gap-3 md:mb-10">
-          <span className="h-px w-10 bg-paper/40" aria-hidden />
+          <span className="h-px w-10 bg-lime" aria-hidden />
           <span className="eyebrow text-paper/70">{label}</span>
         </Rise>
         <SplitHeading as="h1" animateOnMount delay={0.1} className="display-xl max-w-[15ch]" lines={title} accentWords={accentWords} />
