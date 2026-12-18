@@ -123,6 +123,122 @@ export const projects: Project[] = [
     ],
     links: { live: "https://elan-bistro.vercel.app", github: null },
   },
+  {
+    slug: "brume-bakery",
+    title: "Brumë Bakery",
+    category: "Website",
+    status: "concept",
+    year: "2026",
+    summary: "A warm, appetite-first website for an artisan bakery in Prishtina, in Albanian.",
+    overview:
+      "A demonstration website for an artisan bakery and café. Fresh bread and pastries lead every section, the full menu is one tap away, and the page always shows whether the bakery is open right now.",
+    goals: [
+      "Make visitors hungry within the first scroll",
+      "Keep the menu and prices easy to read on a phone",
+      "Turn visits into calls, orders and walk-ins",
+    ],
+    features: [
+      { title: "Live open status", text: "Shows open or closed in real time, using Prishtina's time zone." },
+      { title: "Tabbed menu", text: "Burgers, sandwiches, bakery and drinks, with prices and offers." },
+      { title: "Photo gallery", text: "A full-screen lightbox with arrow and keyboard controls." },
+      { title: "Reviews & location", text: "A review carousel, opening hours for every day and a map." },
+    ],
+    stack: ["HTML", "CSS", "JavaScript"],
+    role: ["Art direction", "UI/UX design", "Front-end development"],
+    cover: { src: "/projects/brume-bakery/cover.webp", alt: "Brumë Bakery homepage: Bukë me shpirt, e pjekun n'Prishtinë" },
+    gallery: [
+      { src: "/projects/brume-bakery/oven.webp", alt: "Brumë 'from the oven' section with pastries, pretzels and sandwiches" },
+      { src: "/projects/brume-bakery/menu.webp", alt: "Brumë tabbed menu card" },
+    ],
+    links: { live: "https://brume-bakery.vercel.app", github: null },
+  },
+  {
+    slug: "vanta-cutz",
+    title: "Vanta Cutz",
+    category: "Website",
+    status: "concept",
+    year: "2026",
+    summary: "A bold, dark one-page site for a modern barber, built to turn visits into calls.",
+    overview:
+      "A demonstration website for a modern barbershop in Prishtina, in Albanian. Big type and moody photography set the tone, and every section points to one action: call and grab a chair.",
+    goals: [
+      "Feel as sharp as a fresh fade",
+      "Make calling the shop a single tap",
+      "Show the work, not just tell about it",
+    ],
+    features: [
+      { title: "Tap to call", text: "Opens the dialer on phones and copies the number on desktop." },
+      { title: "Endless reviews", text: "A smooth, auto-scrolling review strip at a constant speed on any screen." },
+      { title: "Gallery grid", text: "A mixed tall-and-wide photo grid of recent cuts." },
+      { title: "Find us", text: "Opening hours, contact details and an embedded map." },
+    ],
+    stack: ["HTML", "CSS", "JavaScript"],
+    role: ["Art direction", "UI/UX design", "Front-end development"],
+    cover: { src: "/projects/vanta-cutz/cover.webp", alt: "Vanta Cutz homepage: Fade-a fresk. Vija taman. Qdo herë." },
+    gallery: [
+      { src: "/projects/vanta-cutz/about.webp", alt: "Vanta Cutz about section with ratings" },
+      { src: "/projects/vanta-cutz/gallery.webp", alt: "Vanta Cutz gallery of recent cuts" },
+    ],
+    links: { live: "https://vanta-cutz.vercel.app", github: null },
+  },
+  {
+    slug: "brio-barbershop",
+    title: "Brio Barbershop",
+    category: "Website",
+    status: "concept",
+    year: "2026",
+    summary: "An editorial barbershop site with a spinning 3D chrome logo.",
+    overview:
+      "A demonstration website for a walk-in barbershop in Prishtina, in Albanian. Oversized type, a rotating 3D coin logo and a clean, light layout give a classic trade a modern, confident look.",
+    goals: [
+      "Give a classic barbershop a memorable, modern identity",
+      "Make walk-in hours and directions obvious",
+      "Keep it fast and simple on a phone",
+    ],
+    features: [
+      { title: "3D chrome logo", text: "A spinning coin emblem rendered live with three.js, with a fallback image." },
+      { title: "Live opening hours", text: "Today's hours highlighted automatically." },
+      { title: "Looks & lightbox", text: "Recent cuts with a full-screen photo viewer." },
+      { title: "Review carousel", text: "A continuous carousel of customer reviews." },
+    ],
+    stack: ["HTML", "CSS", "JavaScript", "three.js"],
+    role: ["Art direction", "UI/UX design", "Front-end development"],
+    cover: { src: "/projects/brio-barbershop/cover.webp", alt: "Brio Barbershop homepage with oversized title over a barber at work" },
+    gallery: [
+      { src: "/projects/brio-barbershop/lokali.webp", alt: "Brio Barbershop 'the shop' section" },
+      { src: "/projects/brio-barbershop/reviews.webp", alt: "Brio Barbershop reviews, hours and location" },
+    ],
+    links: { live: "https://brio-barbershop.vercel.app", github: null },
+  },
+  {
+    slug: "aurelle-esthetic",
+    title: "Aurelle Esthetic",
+    category: "Website",
+    status: "concept",
+    year: "2026",
+    summary: "A calm, elegant website for a beauty studio, with smooth scroll animation.",
+    overview:
+      "A demonstration website for a nails, brows, lashes and waxing studio in Prishtina, in Albanian. Soft colours, refined typography and gentle motion reflect the calm of the studio itself.",
+    goals: [
+      "Feel calm, clean and trustworthy",
+      "Present five services clearly in one place",
+      "Make booking an appointment effortless",
+    ],
+    features: [
+      { title: "Scroll animation", text: "Text and images reveal smoothly as you scroll (GSAP, Lenis)." },
+      { title: "Live open badge", text: "Shows whether the studio is open now and when it closes." },
+      { title: "Service cards", text: "Nails, waxing, brows, lash lift and tanning at a glance." },
+      { title: "Gallery & booking", text: "A photo gallery with lightbox, hours table, map and call-to-book." },
+    ],
+    stack: ["HTML", "CSS", "JavaScript", "GSAP"],
+    role: ["Art direction", "UI/UX design", "Front-end development"],
+    cover: { src: "/projects/aurelle-esthetic/cover.webp", alt: "Aurelle Esthetic homepage: Bukuri e kujdesur deri në detajin e fundit" },
+    gallery: [
+      { src: "/projects/aurelle-esthetic/services.webp", alt: "Aurelle Esthetic services section" },
+      { src: "/projects/aurelle-esthetic/gallery.webp", alt: "Aurelle Esthetic studio gallery" },
+    ],
+    links: { live: "https://aurelle-esthetic.vercel.app", github: null },
+  },
 ];
 
 export const featuredProjectSlugs = ["argent-detailing", "forge-fitness", "elan-bistro"];
