@@ -75,8 +75,7 @@ export const projects: Project[] = [
       { src: "/projects/noctura/shot-1.webp", alt: "NOCTURA upcoming events" },
       { src: "/projects/noctura/shot-2.webp", alt: "NOCTURA venues and artists" },
     ],
-    // Live demo goes online once its Supabase database is connected: then set live to https://noctura-nightlife.vercel.app
-    links: { live: null, github: null },
+    links: { live: "https://noctura-nightlife.vercel.app", github: null },
   },
   {
     slug: "orlo-resort",
