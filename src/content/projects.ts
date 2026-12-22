@@ -157,7 +157,7 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP", "three.js", "MapLibre"],
     role: ["Art direction", "UI/UX design", "Front-end development", "Motion"],
-    video: media("solenne", "Solenne homepage: video hero and featured residences"),
+    video: media("solenne", "Solenne opening film, logo reveal and homepage hero"),
     gallery: [
       { src: "/projects/solenne/shot-1.webp", alt: "Solenne featured residences" },
       { src: "/projects/solenne/shot-2.webp", alt: "Solenne residences with prices" },
