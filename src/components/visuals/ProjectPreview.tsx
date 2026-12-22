@@ -2,11 +2,12 @@ import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import type { PreviewVariant, Project } from "@/content/projects";
 import { cn } from "@/lib/cn";
+import { CoverVideo } from "@/components/visuals/CoverVideo";
 
 /**
  * Coded project previews.
  * Every measurement is in container-query units (cqw) so the mock scales exactly like a
- * screenshot at any size. When a project has a real `cover` image, that is shown instead.
+ * screenshot at any size. When a project has a `video` (screen recording) or `cover` image, that is shown instead.
  */
 
 const u = (n: number) => `${n}cqw`;
@@ -19,7 +20,7 @@ export function ProjectPreview({
   chrome = true,
   priority = false,
 }: {
-  project: Pick<Project, "preview" | "cover" | "title"> & { links?: Project["links"] };
+  project: Pick<Project, "preview" | "cover" | "title" | "video"> & { links?: Project["links"] };
   className?: string;
   /** Render a magnified crop of the preview (for case-study detail shots). */
   zoom?: { scale: number; origin: string };
@@ -60,7 +61,9 @@ export function ProjectPreview({
           className="absolute inset-0"
           style={zoom ? { transform: `scale(${zoom.scale})`, transformOrigin: zoom.origin } : undefined}
         >
-          {project.cover ? (
+          {project.video && !zoom ? (
+            <CoverVideo src={project.video.src} poster={project.video.poster} label={project.video.alt} eager={priority} />
+          ) : project.cover ? (
             <Image
               src={project.cover.src}
               alt={project.cover.alt}

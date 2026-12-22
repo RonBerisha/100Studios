@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Logo } from "@/components/brand/Logo";
+import Image from "next/image";
+import logo from "../../../public/brand/100-logo.png";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { getSocialLinks, navigation, site } from "@/content/site";
 
@@ -20,10 +21,7 @@ export function Footer() {
 
       <div className="shell relative grid gap-14 pb-10 pt-20 md:grid-cols-12 md:pt-28">
         <div className="md:col-span-6">
-          <Link href="/" aria-label="100studios — home" className="inline-block">
-            <Logo className="h-9 md:h-12" sizes="260px" />
-          </Link>
-          <p className="mt-8 font-mono text-[0.78rem] tracking-[0.42em] text-paper/80">
+          <p className="font-mono text-[0.78rem] tracking-[0.42em] text-paper/80">
             BUILD.<span className="px-2" /> INNOVATE.<span className="px-2" /> GROW.
           </p>
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-paper/50">
@@ -86,6 +84,19 @@ export function Footer() {
       <div className="shell relative flex flex-col gap-3 border-t border-line py-7 text-xs text-paper/55 sm:flex-row sm:items-center sm:justify-between">
         <p>© 2026 100studios. All rights reserved.</p>
         <p className="font-mono uppercase tracking-[0.2em]">Ideas. Built for the Future.</p>
+      </div>
+
+      {/* The mark, set large across the full width as the last thing on the page */}
+      <div className="shell relative pb-[clamp(1.5rem,4vw,3.5rem)] pt-2">
+        <Link href="/" aria-label="100studios — home" className="group block">
+          <Image
+            src={logo}
+            alt="100studios"
+            sizes="100vw"
+            className="h-auto w-full select-none opacity-90 transition-opacity duration-500 group-hover:opacity-100"
+            draggable={false}
+          />
+        </Link>
       </div>
     </footer>
   );

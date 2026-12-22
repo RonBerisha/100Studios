@@ -5,8 +5,12 @@
  * 1. Add an object to `projects` below.
  * 2. Set `status` to "client" only for real, delivered client work you have permission to show.
  *    Use "concept" for self-initiated demonstration projects (shown as "Demo project").
- * 3. Real screenshots: put images in /public/projects/<slug>/ and set `cover` (and optionally `gallery`).
- *    When no `cover` is given, the coded preview chosen by `preview` is shown instead.
+ * 3. Media goes in /public/projects/<slug>/:
+ *    - `video`: a short muted screen recording of the site (cover.mp4) plus its first frame (poster.webp).
+ *      Cards play it as the cover; reduced-motion visitors see the poster only.
+ *    - `cover`: a still screenshot, used when there is no video.
+ *    - `gallery`: extra screenshots for the case-study page.
+ *    When there is neither, the coded preview chosen by `preview` is shown.
  * 4. Only set `links.live` / `links.github` to URLs that actually exist.
  */
 
@@ -26,8 +30,10 @@ export type Project = {
   features: { title: string; text: string }[];
   stack: string[];
   role: string[];
-  /** Coded mock-up shown only when there is no `cover` screenshot. */
+  /** Coded mock-up shown only when there is no `video` or `cover`. */
   preview?: PreviewVariant;
+  /** Muted, looping screen recording used as the card cover. */
+  video?: { src: string; poster: string; alt: string };
   cover?: { src: string; alt: string };
   gallery?: { src: string; alt: string }[];
   links: { live: string | null; github: string | null };
@@ -35,213 +41,162 @@ export type Project = {
 
 export const projectCategories: ProjectCategory[] = ["Website", "Web App", "E-commerce", "UI/UX"];
 
+const media = (slug: string, alt: string) => ({
+  src: `/projects/${slug}/cover.mp4`,
+  poster: `/projects/${slug}/poster.webp`,
+  alt,
+});
+
 export const projects: Project[] = [
   {
-    slug: "argent-detailing",
-    title: "ARGENT Detailing",
-    category: "Website",
+    slug: "noctura",
+    title: "NOCTURA",
+    category: "Web App",
     status: "concept",
     year: "2026",
-    summary: "A premium website for an automotive detailing atelier, with online booking.",
+    summary: "A nightlife and events platform with ticketing, QR tickets and a door check-in app.",
     overview:
-      "A demonstration website for a high-end car detailing studio in Prishtina. Paint correction, ceramic coating and full details are presented with the precision of the work itself, and every page leads to a short booking request.",
+      "A full-stack platform for a fictional Berlin promoter. A cinematic intro and video hero lead into event discovery and ticket checkout. Every ticket gets a QR code, and staff run events, sales and door check-in from their own admin area.",
     goals: [
-      "Make a craft service feel as premium online as it does in person",
-      "Show services, packages and prices without overwhelming",
-      "Turn interest into a booking request in under a minute",
+      "Make a night out feel like an event before the doors open",
+      "Sell tickets without overselling, even when a night sells out fast",
+      "Give staff one place for events, sales and the door",
     ],
     features: [
-      { title: "Online booking", text: "Validated request form with service, date and vehicle, checked again on the server." },
-      { title: "Packages & pricing", text: "Clear service tiers so visitors can compare at a glance." },
-      { title: "Filterable gallery", text: "Finished work by category (exterior, interior, ceramic, correction) with a full-screen lightbox." },
-      { title: "Live opening status", text: "Shows whether the studio is open right now." },
+      { title: "Event discovery", text: "Search plus date, venue, category and genre filters. Every filter lives in the address bar, so searches can be shared." },
+      { title: "Ticketing with QR codes", text: "Orders lock the ticket rows in the database so two buyers can never get the last ticket. Each ticket gets a unique code and QR." },
+      { title: "Door check-in", text: "Staff check guests in by typing the code, with a USB scanner, or with the camera where the browser supports it." },
+      { title: "Admin area", text: "Sales overview with a 30-day revenue chart, events and ticket tiers, reservations, venues, artists and newsletter export." },
     ],
-    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
-    role: ["Art direction", "UI/UX design", "Full-stack development"],
-    cover: { src: "/projects/argent-detailing/cover.webp", alt: "ARGENT Detailing homepage: Every surface, obsessively perfected" },
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL"],
+    role: ["Art direction", "UI/UX design", "Full-stack development", "Database design"],
+    video: media("noctura", "NOCTURA homepage: video hero and upcoming nights"),
     gallery: [
-      { src: "/projects/argent-detailing/gallery.webp", alt: "ARGENT gallery page with category filters" },
-      { src: "/projects/argent-detailing/booking.webp", alt: "ARGENT booking page with the reservation form" },
+      { src: "/projects/noctura/shot-1.webp", alt: "NOCTURA upcoming events" },
+      { src: "/projects/noctura/shot-2.webp", alt: "NOCTURA venues and artists" },
     ],
-    links: { live: "https://argent-detailing.vercel.app", github: null },
+    // Live demo goes online once its Supabase database is connected: then set live to https://noctura-nightlife.vercel.app
+    links: { live: null, github: null },
   },
   {
-    slug: "forge-fitness",
-    title: "FORGE Fitness",
-    category: "Website",
+    slug: "orlo-resort",
+    title: "ORLO Resort & Spa",
+    category: "Web App",
     status: "concept",
     year: "2026",
-    summary: "A bold gym website with an online join flow that issues a QR entry pass.",
+    summary: "A five-star resort website with a booking engine, guest self-service and hotel admin.",
     overview:
-      "A demonstration website for a strength and conditioning club. Eight pages cover the facilities, programs, coaches and memberships, and visitors can join online: pick a plan, enter their details and receive a signed QR entry pass.",
+      "A website and booking system for a fictional resort on Greece's Mani coast. An opening film and full-screen video hero set the tone; behind them, live availability, seasonal pricing and a staff dashboard run the hotel.",
     goals: [
-      "Match the energy of the gym floor",
-      "Make memberships easy to compare and choose",
-      "Let new members sign up without visiting the front desk",
+      "Sell the feeling of the place before the first room is shown",
+      "Take direct bookings with live availability and no double bookings",
+      "Let guests change their own stay, and give staff a clear view of the house",
     ],
     features: [
-      { title: "Online join flow", text: "Plan, details and payment steps ending in a QR member pass." },
-      { title: "Signed QR passes", text: "Entry passes are cryptographically signed, so they can't be forged." },
-      { title: "Membership plans", text: "Monthly and annual pricing with a clear comparison and FAQ." },
-      { title: "Programs & coaches", text: "Detail dialogs for every program and profiles for the coaching team." },
+      { title: "Booking engine", text: "Live availability, night-by-night seasonal pricing, extras and taxes. The server always reprices, so browser figures are never trusted." },
+      { title: "No double bookings", text: "A database constraint makes overlapping stays in the same room impossible, even with simultaneous requests." },
+      { title: "Guest self-service", text: "Guests find their booking with its reference and email, then change dates, add requests or cancel." },
+      { title: "Hotel admin", text: "Dashboard, reservations, an availability board, rooms and rates, guests and enquiries, with staff roles and an audit log." },
     ],
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
-    role: ["Art direction", "UI/UX design", "Full-stack development"],
-    cover: { src: "/projects/forge-fitness/cover.webp", alt: "FORGE Fitness homepage: Built different. Train different." },
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL"],
+    role: ["Art direction", "UI/UX design", "Full-stack development", "Booking logic"],
+    video: media("orlo-resort", "ORLO homepage: video hero over the coast and the booking bar"),
     gallery: [
-      { src: "/projects/forge-fitness/membership.webp", alt: "FORGE membership plans: Starter, Pro and Elite" },
-      { src: "/projects/forge-fitness/join.webp", alt: "FORGE online join flow with plan selection and summary" },
+      { src: "/projects/orlo-resort/shot-1.webp", alt: "ORLO rooms and suites" },
+      { src: "/projects/orlo-resort/shot-2.webp", alt: "ORLO experiences and the beach club" },
     ],
-    links: { live: "https://forge-fitness-sable-theta.vercel.app", github: null },
+    links: { live: "https://orlo-resort.vercel.app", github: null },
   },
   {
-    slug: "elan-bistro",
-    title: "ÉLAN Bistro",
+    slug: "halden",
+    title: "Halden",
     category: "Website",
     status: "concept",
     year: "2026",
-    summary: "An elegant website for a modern European restaurant, with table reservations.",
+    summary: "A cinematic site for a single-model car dealer, with a live paint and wheel configurator.",
     overview:
-      "A demonstration website for a 42-seat bistro in Le Marais, Paris. Warm photography and classic typography set the mood, while the seasonal menu, gallery and reservation form make it easy to go from browsing to booking a table.",
+      "A portfolio site for a fictional dealership that sells one car: the 911 GT3 RS. A film-led homepage, a configurator for paint and wheels, and a filterable collection of the cars in stock.",
     goals: [
-      "Capture the atmosphere of the dining room",
-      "Make a 31-dish menu easy to browse on any device",
-      "Turn visitors into reservations",
+      "Let the car carry the page: big film, few words",
+      "Make every car in stock easy to compare",
+      "Turn a viewing request into a short, clear form",
     ],
     features: [
-      { title: "Seasonal menu", text: "Five courses with dietary filters for vegetarian, vegan, gluten- and dairy-free." },
-      { title: "Table reservations", text: "Date, time and party size with opening hours built in." },
-      { title: "Photo gallery", text: "Filterable gallery of the dishes and the room." },
-      { title: "Search & social ready", text: "Structured data and custom share images for every page." },
+      { title: "Intro and hero film", text: "An opening film and logo reveal, served at the right size for each screen. Phones and slow connections get lighter files." },
+      { title: "Configurator", text: "Switch paint, wheels and lights on a side-view render of the car." },
+      { title: "Filterable collection", text: "Every car in stock, filtered by paint, wheels, year, price and mileage." },
+      { title: "Saved cars and requests", text: "Visitors can save cars and send a viewing request." },
     ],
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Motion"],
-    role: ["Art direction", "UI/UX design", "Front-end development"],
-    cover: { src: "/projects/elan-bistro/cover.webp", alt: "ÉLAN Bistro homepage: An experience beyond taste" },
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP", "Lenis"],
+    role: ["Art direction", "UI/UX design", "Front-end development", "Motion"],
+    video: media("halden", "Halden homepage: the car in the studio and the configurator"),
     gallery: [
-      { src: "/projects/elan-bistro/menu.webp", alt: "ÉLAN seasonal menu with course tabs and dietary filters" },
-      { src: "/projects/elan-bistro/reservations.webp", alt: "ÉLAN table reservation form" },
+      { src: "/projects/halden/shot-1.webp", alt: "Halden configurator with paint, wheel and light options" },
+      { src: "/projects/halden/shot-2.webp", alt: "Halden film section about the engine" },
     ],
-    links: { live: "https://elan-bistro.vercel.app", github: null },
+    links: { live: "https://halden-gt3rs.vercel.app", github: null },
   },
   {
-    slug: "brume-bakery",
-    title: "Brumë Bakery",
+    slug: "solenne",
+    title: "Solenne",
     category: "Website",
     status: "concept",
     year: "2026",
-    summary: "A warm, appetite-first website for an artisan bakery in Prishtina, in Albanian.",
+    summary: "A luxury real-estate marketplace with films, map search, floor plans and virtual tours.",
     overview:
-      "A demonstration website for an artisan bakery and café. Fresh bread and pastries lead every section, the full menu is one tap away, and the page always shows whether the bakery is open right now.",
+      "A cinematic website and property marketplace for a fictional agency selling architect-designed homes. Each residence has its own photographs, floor plan and tour, and the marketplace searches by map.",
     goals: [
-      "Make visitors hungry within the first scroll",
-      "Keep the menu and prices easy to read on a phone",
-      "Turn visits into calls, orders and walk-ins",
+      "Present each house the way an architect would",
+      "Make sixteen residences easy to search and compare",
+      "Turn interest into an enquiry or a booked viewing",
     ],
     features: [
-      { title: "Live open status", text: "Shows open or closed in real time, using Prishtina's time zone." },
-      { title: "Tabbed menu", text: "Burgers, sandwiches, bakery and drinks, with prices and offers." },
-      { title: "Photo gallery", text: "A full-screen lightbox with arrow and keyboard controls." },
-      { title: "Reviews & location", text: "A review carousel, opening hours for every day and a map." },
+      { title: "Video hero and opening film", text: "Plays once per visit and is skipped for reduced motion and data saver." },
+      { title: "Map marketplace", text: "Filters, sorting and a map view. Every search is stored in the address bar." },
+      { title: "Floor plans and tours", text: "Plans drawn to each residence's area, plus walkthroughs and 360° rooms." },
+      { title: "Enquiries and viewings", text: "Forms validated by the same rules in the browser and on the server." },
     ],
-    stack: ["HTML", "CSS", "JavaScript"],
-    role: ["Art direction", "UI/UX design", "Front-end development"],
-    cover: { src: "/projects/brume-bakery/cover.webp", alt: "Brumë Bakery homepage: Bukë me shpirt, e pjekun n'Prishtinë" },
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP", "three.js", "MapLibre"],
+    role: ["Art direction", "UI/UX design", "Front-end development", "Motion"],
+    video: media("solenne", "Solenne homepage: video hero and featured residences"),
     gallery: [
-      { src: "/projects/brume-bakery/oven.webp", alt: "Brumë 'from the oven' section with pastries, pretzels and sandwiches" },
-      { src: "/projects/brume-bakery/menu.webp", alt: "Brumë tabbed menu card" },
+      { src: "/projects/solenne/shot-1.webp", alt: "Solenne featured residences" },
+      { src: "/projects/solenne/shot-2.webp", alt: "Solenne residences with prices" },
     ],
-    links: { live: "https://brume-bakery.vercel.app", github: null },
+    links: { live: "https://solenne-estates-six.vercel.app", github: null },
   },
   {
-    slug: "vanta-cutz",
-    title: "Vanta Cutz",
-    category: "Website",
+    slug: "stride",
+    title: "STRIDE",
+    category: "E-commerce",
     status: "concept",
     year: "2026",
-    summary: "A bold, dark one-page site for a modern barber, built to turn visits into calls.",
+    summary: "A premium running store with film-led product pages, a cart and a demo checkout.",
     overview:
-      "A demonstration website for a modern barbershop in Prishtina, in Albanian. Big type and moody photography set the tone, and every section points to one action: call and grab a chair.",
+      "An online store for a fictional running shop. Black-and-white film sets the mood, products are shown one at a time, and the cart and checkout run end to end in demo mode.",
     goals: [
-      "Feel as sharp as a fresh fade",
-      "Make calling the shop a single tap",
-      "Show the work, not just tell about it",
+      "Make a shoe store feel like a brand, not a catalogue",
+      "Keep product choice fast: colourway, size, add to cart",
+      "Show a full checkout flow without taking real payments",
     ],
     features: [
-      { title: "Tap to call", text: "Opens the dialer on phones and copies the number on desktop." },
-      { title: "Endless reviews", text: "A smooth, auto-scrolling review strip at a constant speed on any screen." },
-      { title: "Gallery grid", text: "A mixed tall-and-wide photo grid of recent cuts." },
-      { title: "Find us", text: "Opening hours, contact details and an embedded map." },
+      { title: "Film-led design", text: "Intro, hero and brand films served at the right size for each screen. Off-screen films pause." },
+      { title: "Product pages", text: "Colourways, sizes and photo galleries, with a 3D viewer ready for models." },
+      { title: "Cart and checkout", text: "A full cart and checkout flow in demo mode: no payment provider and no card fields." },
+      { title: "Lightweight store state", text: "Cart and orders kept in the browser, so the demo works without an account." },
     ],
-    stack: ["HTML", "CSS", "JavaScript"],
-    role: ["Art direction", "UI/UX design", "Front-end development"],
-    cover: { src: "/projects/vanta-cutz/cover.webp", alt: "Vanta Cutz homepage: Fade-a fresk. Vija taman. Qdo herë." },
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "React Three Fiber"],
+    role: ["Art direction", "UI/UX design", "Front-end development", "E-commerce"],
+    video: media("stride", "STRIDE homepage: hero film and the product carousel"),
     gallery: [
-      { src: "/projects/vanta-cutz/about.webp", alt: "Vanta Cutz about section with ratings" },
-      { src: "/projects/vanta-cutz/gallery.webp", alt: "Vanta Cutz gallery of recent cuts" },
+      { src: "/projects/stride/shot-1.webp", alt: "STRIDE product carousel" },
+      { src: "/projects/stride/shot-2.webp", alt: "STRIDE featured running shoes" },
     ],
-    links: { live: "https://vanta-cutz.vercel.app", github: null },
-  },
-  {
-    slug: "brio-barbershop",
-    title: "Brio Barbershop",
-    category: "Website",
-    status: "concept",
-    year: "2026",
-    summary: "An editorial barbershop site with a spinning 3D chrome logo.",
-    overview:
-      "A demonstration website for a walk-in barbershop in Prishtina, in Albanian. Oversized type, a rotating 3D coin logo and a clean, light layout give a classic trade a modern, confident look.",
-    goals: [
-      "Give a classic barbershop a memorable, modern identity",
-      "Make walk-in hours and directions obvious",
-      "Keep it fast and simple on a phone",
-    ],
-    features: [
-      { title: "3D chrome logo", text: "A spinning coin emblem rendered live with three.js, with a fallback image." },
-      { title: "Live opening hours", text: "Today's hours highlighted automatically." },
-      { title: "Looks & lightbox", text: "Recent cuts with a full-screen photo viewer." },
-      { title: "Review carousel", text: "A continuous carousel of customer reviews." },
-    ],
-    stack: ["HTML", "CSS", "JavaScript", "three.js"],
-    role: ["Art direction", "UI/UX design", "Front-end development"],
-    cover: { src: "/projects/brio-barbershop/cover.webp", alt: "Brio Barbershop homepage with oversized title over a barber at work" },
-    gallery: [
-      { src: "/projects/brio-barbershop/lokali.webp", alt: "Brio Barbershop 'the shop' section" },
-      { src: "/projects/brio-barbershop/reviews.webp", alt: "Brio Barbershop reviews, hours and location" },
-    ],
-    links: { live: "https://brio-barbershop.vercel.app", github: null },
-  },
-  {
-    slug: "aurelle-esthetic",
-    title: "Aurelle Esthetic",
-    category: "Website",
-    status: "concept",
-    year: "2026",
-    summary: "A calm, elegant website for a beauty studio, with smooth scroll animation.",
-    overview:
-      "A demonstration website for a nails, brows, lashes and waxing studio in Prishtina, in Albanian. Soft colours, refined typography and gentle motion reflect the calm of the studio itself.",
-    goals: [
-      "Feel calm, clean and trustworthy",
-      "Present five services clearly in one place",
-      "Make booking an appointment effortless",
-    ],
-    features: [
-      { title: "Scroll animation", text: "Text and images reveal smoothly as you scroll (GSAP, Lenis)." },
-      { title: "Live open badge", text: "Shows whether the studio is open now and when it closes." },
-      { title: "Service cards", text: "Nails, waxing, brows, lash lift and tanning at a glance." },
-      { title: "Gallery & booking", text: "A photo gallery with lightbox, hours table, map and call-to-book." },
-    ],
-    stack: ["HTML", "CSS", "JavaScript", "GSAP"],
-    role: ["Art direction", "UI/UX design", "Front-end development"],
-    cover: { src: "/projects/aurelle-esthetic/cover.webp", alt: "Aurelle Esthetic homepage: Bukuri e kujdesur deri në detajin e fundit" },
-    gallery: [
-      { src: "/projects/aurelle-esthetic/services.webp", alt: "Aurelle Esthetic services section" },
-      { src: "/projects/aurelle-esthetic/gallery.webp", alt: "Aurelle Esthetic studio gallery" },
-    ],
-    links: { live: "https://aurelle-esthetic.vercel.app", github: null },
+    links: { live: "https://stride-running-eight.vercel.app", github: null },
   },
 ];
 
-export const featuredProjectSlugs = ["argent-detailing", "forge-fitness", "elan-bistro"];
+export const featuredProjectSlugs = ["noctura", "orlo-resort", "halden"];
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);
