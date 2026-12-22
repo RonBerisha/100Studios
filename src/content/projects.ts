@@ -70,7 +70,7 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL"],
     role: ["Art direction", "UI/UX design", "Full-stack development", "Database design"],
-    video: media("noctura", "NOCTURA homepage: video hero and upcoming nights"),
+    video: media("noctura", "NOCTURA opening film, logo reveal, homepage hero and upcoming nights"),
     gallery: [
       { src: "/projects/noctura/shot-1.webp", alt: "NOCTURA upcoming events" },
       { src: "/projects/noctura/shot-2.webp", alt: "NOCTURA venues and artists" },
@@ -99,7 +99,7 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL"],
     role: ["Art direction", "UI/UX design", "Full-stack development", "Booking logic"],
-    video: media("orlo-resort", "ORLO homepage: video hero over the coast and the booking bar"),
+    video: media("orlo-resort", "ORLO opening film, logo reveal and homepage hero over the coast"),
     gallery: [
       { src: "/projects/orlo-resort/shot-1.webp", alt: "ORLO rooms and suites" },
       { src: "/projects/orlo-resort/shot-2.webp", alt: "ORLO experiences and the beach club" },
@@ -128,7 +128,7 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP", "Lenis"],
     role: ["Art direction", "UI/UX design", "Front-end development", "Motion"],
-    video: media("halden", "Halden homepage: the car in the studio and the configurator"),
+    video: media("halden", "Halden opening film, logo reveal, homepage hero and configurator"),
     gallery: [
       { src: "/projects/halden/shot-1.webp", alt: "Halden configurator with paint, wheel and light options" },
       { src: "/projects/halden/shot-2.webp", alt: "Halden film section about the engine" },
@@ -186,7 +186,7 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "React Three Fiber"],
     role: ["Art direction", "UI/UX design", "Front-end development", "E-commerce"],
-    video: media("stride", "STRIDE homepage: hero film and the product carousel"),
+    video: media("stride", "STRIDE opening film, logo reveal, hero film and product carousel"),
     gallery: [
       { src: "/projects/stride/shot-1.webp", alt: "STRIDE product carousel" },
       { src: "/projects/stride/shot-2.webp", alt: "STRIDE featured running shoes" },
